@@ -21,6 +21,7 @@ export const site = {
 } as const;
 
 export const nav = [
+  { label: "Para quem", href: "#para-quem" },
   { label: "Serviços", href: "#servicos" },
   { label: "Processo", href: "#processo" },
   { label: "Exemplos", href: "#exemplos" },
@@ -34,20 +35,40 @@ export const hero = {
   cta: { label: "Solicitar uma conversa", href: "#contato" },
 };
 
-export const disciplines = [
-  "Identidade visual",
-  "Sites institucionais",
-  "Páginas de conversão",
-  "Direção de arte",
-  "Sistemas de marca",
-  "Tipografia",
-];
-
-export const manifesto = {
-  eyebrow: "Princípio",
-  text:
-    "Uma marca não precisa gritar. Precisa ser clara, coerente e bem construída. Quando a forma segue a função, o cliente percebe o cuidado antes de ler uma linha sobre você.",
-  signature: "Forma que segue função.",
+export const audience = {
+  eyebrow: "Para quem",
+  title: "Negócios em que a",
+  titleEm: "confiança",
+  titleEnd: "vem antes do contrato.",
+  intro:
+    "Segmentos em que o cliente decide pela percepção de cuidado. Cada um tem um ponto de atrito diferente — e é por ele que o projeto começa.",
+  items: [
+    {
+      n: "01",
+      segment: "Clínicas de estética",
+      problem: "O consultório transmite cuidado; o perfil e o site, nem sempre. O paciente compara antes de agendar.",
+    },
+    {
+      n: "02",
+      segment: "Escritórios de advocacia",
+      problem: "Autoridade sem jargão. O cliente precisa entender em segundos se o escritório resolve o caso dele.",
+    },
+    {
+      n: "03",
+      segment: "Consultorias",
+      problem: "Proposta, apresentação e site falando a mesma língua. Coerência é o que torna o método crível.",
+    },
+    {
+      n: "04",
+      segment: "Arquitetura",
+      problem: "O projeto é o protagonista. Marca e site existem para dar espaço a ele, não para competir.",
+    },
+    {
+      n: "05",
+      segment: "Infoprodutores de ticket alto",
+      problem: "Preço alto pede sobriedade. Uma presença que se separa do visual de lançamento.",
+    },
+  ],
 };
 
 export const services = {
