@@ -1,22 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { Cursor } from "@/components/ui/Cursor";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const geist = Geist({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-geist",
   display: "swap",
 });
 
-const inter = Inter({
+const instrument = Instrument_Serif({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-inter",
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -29,27 +28,26 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     siteName: site.name,
     title: site.title,
-    description: "Presença que transmite critério antes da primeira conversa.",
+    description: site.description,
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F1B2D",
+  themeColor: "#0A0A0A",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${inter.variable}`}>
+    <html lang="pt-BR" className={`${geist.variable} ${instrument.variable}`}>
       <body>
         <a
           href="#conteudo"
-          className="fixed left-4 -top-24 z-[100] bg-tinta px-4 py-3 text-[13px] text-marfim focus:top-4"
+          className="fixed left-4 -top-24 z-[100] rounded-full bg-accent px-4 py-3 text-[13px] font-medium text-bg focus:top-4"
         >
           Pular para o conteúdo
         </a>
         <SmoothScroll>{children}</SmoothScroll>
-        <Cursor />
       </body>
     </html>
   );

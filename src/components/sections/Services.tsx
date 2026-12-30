@@ -1,51 +1,35 @@
 "use client";
 
-import { FadeIn, SectionHead, words } from "@/components/ui/Reveal";
+import { FadeIn, SectionHead } from "@/components/ui/Reveal";
 import { services } from "@/content/site";
 
-/**
- * Serviços em linhas editoriais: nome à esquerda, descrição e entregas à direita.
- * Sem cards, sem ilustração: a tipografia e o filete fazem a hierarquia.
- */
+/** Serviços em grade 2×2 sobre fundo claro: o único bloco invertido da página. */
 export function Services() {
   return (
-    <section id="servicos" data-theme="light" aria-labelledby="servicos-titulo" className="bg-marfim-2 py-28 md:py-40">
+    <section id="servicos" aria-labelledby="servicos-titulo" className="bg-paper py-24 text-bg md:py-36">
       <div className="wrap">
-        <SectionHead
-          id="servicos-titulo"
-          eyebrow={services.eyebrow}
-          words={[...words(services.title), ...words(services.titleEm).map((w) => `*${w}*`)]}
-          intro={services.intro}
-        />
+        <SectionHead id="servicos-titulo" light label={services.label} title={services.title} em={services.em} />
 
-        <div className="border-t border-tinta/80">
+        <div className="grid gap-px overflow-hidden rounded-3xl border border-paper-line bg-paper-line md:grid-cols-2">
           {services.items.map((item, i) => (
-            <FadeIn key={item.n} delay={i * 0.08} y={20}>
-              <article className="grid grid-cols-12 gap-x-6 gap-y-8 border-b border-pedra py-12 md:py-16">
-                <div className="col-span-12 flex items-baseline gap-5 lg:col-span-5">
-                  <span className="text-[12px] font-medium tracking-[0.12em] text-latao">{item.n}</span>
-                  <h3 className="serif-title text-[clamp(2.2rem,4vw,3.75rem)] leading-[1] text-tinta">{item.title}</h3>
-                </div>
-
-                <div className="col-span-12 lg:col-span-6 lg:col-start-7">
-                  <p className="max-w-[30em] text-[17px] leading-[1.7] text-grafite">{item.desc}</p>
-                  <ul className="mt-8 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-                    {item.list.map((li) => (
-                      <li key={li} className="flex items-center gap-3 border-t border-pedra/70 py-3 text-[14px] text-tinta">
-                        <span className="h-px w-3 flex-none bg-latao" aria-hidden />
-                        {li}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+            <FadeIn key={item.title} delay={(i % 2) * 0.08} className="flex flex-col bg-paper p-8 md:p-12">
+              <span className="text-[13px] text-paper-muted">0{i + 1}</span>
+              <h3 className="mt-10 text-[clamp(1.75rem,2.6vw,2.25rem)] font-medium leading-[1.05] tracking-[-0.035em]">
+                {item.title}
+              </h3>
+              <p className="mt-4 max-w-[28em] text-[16px] leading-[1.65] text-paper-muted">{item.desc}</p>
+              <ul className="mt-8 flex flex-wrap gap-2">
+                {item.list.map((li) => (
+                  <li key={li} className="rounded-full border border-paper-line px-3.5 py-1.5 text-[13px] text-bg">
+                    {li}
+                  </li>
+                ))}
+              </ul>
             </FadeIn>
           ))}
         </div>
 
-        <FadeIn>
-          <p className="mt-10 font-serif text-lg italic text-muted">{services.note}</p>
-        </FadeIn>
+        <p className="mt-8 text-[14px] text-paper-muted">{services.note}</p>
       </div>
     </section>
   );

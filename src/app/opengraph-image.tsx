@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Odemi — Presença que transmite critério antes da primeira conversa.";
+export const alt = "Odemi — Marca, site e automação para negócios de alto padrão.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,9 +15,9 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 80,
-          background: "#0F1B2D",
+          background: "#0A0A0A",
           color: "#F4F1EA",
-          fontFamily: "Georgia, serif",
+          fontFamily: "Helvetica, Arial, sans-serif",
           position: "relative",
         }}
       >
@@ -27,17 +27,17 @@ export default function OpenGraphImage() {
         </svg>
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <svg width="44" height="44" viewBox="0 0 48 48">
-            <circle cx="24" cy="24" r="17" fill="none" stroke="#9A7B4F" strokeWidth="2" />
-            <line x1="2" y1="24" x2="46" y2="24" stroke="#9A7B4F" strokeWidth="2" />
+            <circle cx="24" cy="24" r="17" fill="none" stroke="#00D68F" strokeWidth="2" />
+            <line x1="2" y1="24" x2="46" y2="24" stroke="#00D68F" strokeWidth="2" />
           </svg>
           <span style={{ fontSize: 30, letterSpacing: 8 }}>ODEMI</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
           <span style={{ fontSize: 74, lineHeight: 1.05, maxWidth: 900 }}>
-            Presença que transmite critério antes da primeira conversa.
+            Marca, site e automação para negócios de alto padrão.
           </span>
           <span style={{ fontSize: 20, letterSpacing: 5, color: "#B9B3A7", fontFamily: "Helvetica, Arial, sans-serif" }}>
-            IDENTIDADE VISUAL E SITES DE ALTO PADRÃO
+            IDENTIDADE · SITES · AUTOMAÇÃO E IA
           </span>
         </div>
       </div>

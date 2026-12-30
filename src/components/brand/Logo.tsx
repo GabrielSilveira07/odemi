@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 /** Monograma: círculo atravessado por uma linha horizontal. */
-export function Monogram({ className, strokeWidth = 1.5 }: { className?: string; strokeWidth?: number }) {
+export function Monogram({ className, strokeWidth = 1.75 }: { className?: string; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" className={className} aria-hidden="true">
       <circle cx="24" cy="24" r="17" strokeWidth={strokeWidth} vectorEffect="non-scaling-stroke" />
@@ -10,19 +10,11 @@ export function Monogram({ className, strokeWidth = 1.5 }: { className?: string;
   );
 }
 
-export function Logo({ className, tone = "dark" }: { className?: string; tone?: "dark" | "light" }) {
+export function Logo({ className }: { className?: string }) {
   return (
-    <a
-      href="#topo"
-      aria-label="Odemi, voltar ao início"
-      className={cn(
-        "group inline-flex items-center gap-3 transition-colors duration-300",
-        tone === "light" ? "text-marfim" : "text-tinta",
-        className,
-      )}
-    >
-      <Monogram className="size-7 transition-transform duration-700 ease-out-expo group-hover:rotate-180" />
-      <span className="pt-0.5 font-serif text-lg font-semibold uppercase leading-none tracking-[0.2em]">Odemi</span>
+    <a href="#topo" aria-label="Odemi, voltar ao início" className={cn("group inline-flex items-center gap-2.5 text-ink", className)}>
+      <Monogram className="size-6 text-accent transition-transform duration-700 ease-out-expo group-hover:rotate-180" />
+      <span className="text-[15px] font-semibold uppercase tracking-[0.18em]">Odemi</span>
     </a>
   );
 }

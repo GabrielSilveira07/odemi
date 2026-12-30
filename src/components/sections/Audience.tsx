@@ -1,35 +1,22 @@
 "use client";
 
-import { FadeIn, SectionHead, words } from "@/components/ui/Reveal";
+import { FadeIn, SectionHead } from "@/components/ui/Reveal";
 import { audience } from "@/content/site";
 
-/** Para quem: segmentos atendidos e o atrito concreto de cada um, em linhas editoriais. */
+/** Para quem: segmentos e o atrito de cada um, em linhas. */
 export function Audience() {
   return (
-    <section id="para-quem" data-theme="light" aria-labelledby="para-quem-titulo" className="bg-marfim py-28 md:py-40">
-      <div className="wrap">
-        <SectionHead
-          id="para-quem-titulo"
-          eyebrow={audience.eyebrow}
-          words={[...words(audience.title), `*${audience.titleEm}*`, ...words(audience.titleEnd)]}
-          intro={audience.intro}
-        />
-
-        <ol className="border-t border-pedra">
+    <section id="para-quem" aria-labelledby="para-quem-titulo" className="border-t border-line py-24 md:py-36">
+      <div className="wrap grid gap-x-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <SectionHead id="para-quem-titulo" label={audience.label} title={audience.title} em={audience.em} className="lg:mb-0" />
+        <ul className="border-t border-line">
           {audience.items.map((item, i) => (
-            <li key={item.n} className="group border-b border-pedra">
-              <FadeIn delay={i * 0.06} y={16} className="grid grid-cols-12 items-baseline gap-x-6 gap-y-3 py-8 md:py-10">
-                <span className="col-span-2 text-[12px] font-medium tracking-[0.12em] text-latao md:col-span-1">{item.n}</span>
-                <h3 className="serif-title col-span-10 text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.1] text-tinta transition-transform duration-500 ease-out-expo md:col-span-5 md:group-hover:translate-x-2">
-                  {item.segment}
-                </h3>
-                <p className="col-span-12 max-w-[34em] text-[15px] leading-[1.7] text-grafite md:col-span-6">
-                  {item.problem}
-                </p>
-              </FadeIn>
-            </li>
+            <FadeIn as="li" key={item.segment} delay={i * 0.05} className="grid gap-1 border-b border-line py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6">
+              <h3 className="text-[19px] font-medium tracking-[-0.02em] text-ink">{item.segment}</h3>
+              <p className="text-[15px] leading-[1.6] text-muted">{item.problem}</p>
+            </FadeIn>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );
